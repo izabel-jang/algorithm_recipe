@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithm as Recipe - 나만의 맞춤 레시피 추천</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+        <div class="progress-steps">
+            <div class="progress-step active" data-step="1">
+                <div class="step-circle">1</div>
+                <span>시작</span>
+            </div>
+            <div class="progress-step" data-step="2">
+                <div class="step-circle">2</div>
+                <span>재료</span>
+            </div>
+            <div class="progress-step" data-step="3">
+                <div class="step-circle">3</div>
+                <span>확인</span>
+            </div>
+            <div class="progress-step" data-step="4">
+                <div class="step-circle">4</div>
+                <span>도구</span>
+            </div>
+            <div class="progress-step" data-step="5">
+                <div class="step-circle">5</div>
+                <span>프로필</span>
+            </div>
+            <div class="progress-step" data-step="6">
+                <div class="step-circle">6</div>
+                <span>추천</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 1: Intro -->
+    <section class="page active" id="page1">
+        <div class="page-container intro-page">
+            <div class="book-container">
+                <div class="book-cover">
+                    <div class="book-shine"></div>
+                    <h1 class="book-title">Algorithm<br>as<br>Recipe</h1>
+                    <p class="book-subtitle">프로 비결의 비밀</p>
+                    <div class="book-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="intro-content">
+                <h2 class="intro-heading">냉장고 속 재료로<br>완벽한 레시피를 찾아드립니다</h2>
+                <p class="intro-description">
+                    인공지능이 당신의 재료, 도구, 취향을 분석하여<br>
+                    맞춤형 요리 3가지를 추천해드립니다
+                </p>
+                <button class="btn-primary" onclick="nextPage()">
+                    시작하기 <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 2: Ingredient Selection -->
+    <section class="page" id="page2">
+        <div class="page-container">
+            <div class="page-header">
+                <h2 class="page-title">재료 선택</h2>
+                <p class="page-subtitle">냉장고에 있는 재료를 선택해주세요</p>
+            </div>
+            
+            <div class="ingredient-section">
+                <h3 class="section-title">
+                    <i class="fas fa-star"></i> 주재료
+                </h3>
+                <div class="ingredient-grid" id="mainIngredients">
+                    <div class="ingredient-card" data-ingredient="beef">
+                        <div class="ingredient-icon">🥩</div>
+                        <span>소고기</span>
+                    </div>
+                    <div class="ingredient-card" data-ingredient="pork">
+                        <div class="ingredient-icon">🥓</div>
+                        <span>돼지고기</span>
+                    </div>
+                    <div class="ingredient-card" data-ingredient="chicken">
+                        <div class="ingredient-icon">🍗</div>
+                        <span>닭고기</span>
+                    </div>
+                    <div class="ingredient-card" data-ingredient="fish">
+                        <div class="ingredient-icon">🐟</div>
+                        <span>생선</span>
+                    </div>
+                    <div class="ingredient-card" data-ingredient="shrimp">
+                        <div class="ingredient-icon">🦐</div>
+                        <span>새우</span>
+                    </div>
+                    <div class="ingredient-card" data-ingredient="tofu">
+                        <div class="ingredient-icon">🧈</div>
+                        <span>두부</span>
+                    </div>
+                    <div class="ingredient-card" data-ingredient="egg">
+                        <div class="ingredient-icon">🥚</div>
+                        <span>계란</span>
+                    </div>
+                    <div class="ingredient-card" data-ingredient="mushroom">
+                        <div class="ingredient-icon">🍄</div>
+                        <span>버섯</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ingredient-section">
+                <h3 class="section-title">
+                    <i class="fas fa-leaf"></i> 부재료
+                </h3>
+                <div class="ingredient-grid" id="subIngredients">
+                    <div class="ingredient-card" data-ingredient="onion">
+                        <div class="ingredient-icon">🧅</div>
+                        <span>양파</span>
+                    </div>
+                    <div class="ingredient-card" data-ingredient="garlic">
+                        <div class="ingredient-icon">🧄</div>
+                        <span>마늘</span>
+                    </div>
+                    <div class="ingredient-card" data-ingredient="greenonion">
+                        <div class="ingredient-icon">🌱</div>
+                        <span>파</span>
+                    </div>
+                    <div class="ingredient-card" data-ingredient="tomato">
+                        <div class="ingredient-icon">🍅</div>
+                        <span>토마토</span>
+                    </div>
+                    <div class="ingredient-card" data-ingredient="potato">
+                        <div class="ingredient-icon">🥔</div>
+                        <span>감자</span>
+                    </div>
+                    <div class="ingredient-card" data-ingredient="carrot">
+                        <div class="ingredient-icon">🥕</div>
+                        <span>당근</span>
+                    </div>
+                    <div class="ingredient-card" data-ingredient="pepper">
+                        <div class="ingredient-icon">🌶️</div>
+                        <span>고추</span>
+                    </div>
+                    <div class="ingredient-card" data-ingredient="cabbage">
+                        <div class="ingredient-icon">🥬</div>
+                        <span>배추</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ingredient-section">
+                <h3 class="section-title">
+                    <i class="fas fa-cheese"></i> 대체재료 (선택)
+                </h3>
+                <div class="ingredient-grid" id="alternativeIngredients">
+                    <div class="ingredient-card" data-ingredient="cheese">
+                        <div class="ingredient-icon">🧀</div>
+                        <span>치즈</span>
+                    </div>
+                    <div class="ingredient-card" data-ingredient="milk">
+                        <div class="ingredient-icon">🥛</div>
+                        <span>우유</span>
+                    </div>
+                    <div class="ingredient-card" data-ingredient="butter">
+                        <div class="ingredient-icon">🧈</div>
+                        <span>버터</span>
+                    </div>
+                    <div class="ingredient-card" data-ingredient="noodle">
+                        <div class="ingredient-icon">🍜</div>
+                        <span>면</span>
+                    </div>
+                    <div class="ingredient-card" data-ingredient="rice">
+                        <div class="ingredient-icon">🍚</div>
+                        <span>쌀</span>
+                    </div>
+                    <div class="ingredient-card" data-ingredient="seaweed">
+                        <div class="ingredient-icon">🌿</div>
+                        <span>김/미역</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-actions">
+                <button class="btn-secondary" onclick="prevPage()">
+                    <i class="fas fa-arrow-left"></i> 이전
+                </button>
+                <button class="btn-primary" onclick="nextPage()">
+                    다음 <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 3: Ingredient Confirmation -->
+    <section class="page" id="page3">
+        <div class="page-container">
+            <div class="page-header">
+                <h2 class="page-title">선택한 재료 확인</h2>
+                <p class="page-subtitle">당신이 고른 재료가 맞나요?</p>
+            </div>
+
+            <div class="confirmation-container">
+                <div class="bowl-container">
+                    <div class="bowl">
+                        <div class="bowl-ingredients" id="selectedIngredientsDisplay"></div>
+                    </div>
+                    <div class="bowl-shadow"></div>
+                </div>
+
+                <div class="selected-list">
+                    <div class="selected-category">
+                        <h4><i class="fas fa-star"></i> 주재료</h4>
+                        <div class="tag-list" id="mainIngredientsTags"></div>
+                    </div>
+                    <div class="selected-category">
+                        <h4><i class="fas fa-leaf"></i> 부재료</h4>
+                        <div class="tag-list" id="subIngredientsTags"></div>
+                    </div>
+                    <div class="selected-category">
+                        <h4><i class="fas fa-cheese"></i> 대체재료</h4>
+                        <div class="tag-list" id="alternativeIngredientsTags"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="confirmation-question">
+                <h3>선택한 재료가 맞습니까?</h3>
+                <div class="confirmation-buttons">
+                    <button class="btn-confirm yes" onclick="nextPage()">
+                        <i class="fas fa-check"></i> 네, 맞습니다
+                    </button>
+                    <button class="btn-confirm no" onclick="goToPage(2)">
+                        <i class="fas fa-times"></i> 아니요, 다시 선택
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 4: Cooking Tools Selection -->
+    <section class="page" id="page4">
+        <div class="page-container">
+            <div class="page-header">
+                <h2 class="page-title">조리도구 선택</h2>
+                <p class="page-subtitle">사용 가능한 조리도구를 선택해주세요</p>
+            </div>
+
+            <div class="tools-section">
+                <h3 class="section-title">
+                    <i class="fas fa-fire"></i> 열 조리도구
+                </h3>
+                <div class="tools-grid" id="heatTools">
+                    <div class="tool-card" data-tool="stove">
+                        <div class="tool-icon">🔥</div>
+                        <span>가스레인지</span>
+                    </div>
+                    <div class="tool-card" data-tool="oven">
+                        <div class="tool-icon">🔥</div>
+                        <span>오븐</span>
+                    </div>
+                    <div class="tool-card" data-tool="microwave">
+                        <div class="tool-icon">📻</div>
+                        <span>전자레인지</span>
+                    </div>
+                    <div class="tool-card" data-tool="airfryer">
+                        <div class="tool-icon">🌪️</div>
+                        <span>에어프라이어</span>
+                    </div>
+                    <div class="tool-card" data-tool="grill">
+                        <div class="tool-icon">🍖</div>
+                        <span>그릴</span>
+                    </div>
+                    <div class="tool-card" data-tool="ricecooker">
+                        <div class="tool-icon">🍚</div>
+                        <span>전기밥솥</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tools-section">
+                <h3 class="section-title">
+                    <i class="fas fa-tools"></i> 비열 조리도구
+                </h3>
+                <div class="tools-grid" id="nonHeatTools">
+                    <div class="tool-card" data-tool="knife">
+                        <div class="tool-icon">🔪</div>
+                        <span>칼</span>
+                    </div>
+                    <div class="tool-card" data-tool="cuttingboard">
+                        <div class="tool-icon">🟫</div>
+                        <span>도마</span>
+                    </div>
+                    <div class="tool-card" data-tool="pan">
+                        <div class="tool-icon">🍳</div>
+                        <span>프라이팬</span>
+                    </div>
+                    <div class="tool-card" data-tool="pot">
+                        <div class="tool-icon">🫕</div>
+                        <span>냄비</span>
+                    </div>
+                    <div class="tool-card" data-tool="bowl">
+                        <div class="tool-icon">🥣</div>
+                        <span>볼</span>
+                    </div>
+                    <div class="tool-card" data-tool="mixer">
+                        <div class="tool-icon">🥄</div>
+                        <span>믹서/블렌더</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-actions">
+                <button class="btn-secondary" onclick="prevPage()">
+                    <i class="fas fa-arrow-left"></i> 이전
+                </button>
+                <button class="btn-primary" onclick="nextPage()">
+                    다음 <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 5: User Profile -->
+    <section class="page" id="page5">
+        <div class="page-container">
+            <div class="page-header">
+                <h2 class="page-title">사용자 프로필</h2>
+                <p class="page-subtitle">맞춤 추천을 위한 정보를 입력해주세요</p>
+            </div>
+
+            <div class="profile-form">
+                <div class="form-section">
+                    <h3 class="form-title"><i class="fas fa-user"></i> 성별</h3>
+                    <div class="radio-group">
+                        <label class="radio-card">
+                            <input type="radio" name="gender" value="male">
+                            <div class="radio-content">
+                                <i class="fas fa-mars"></i>
+                                <span>남성</span>
+                            </div>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="gender" value="female">
+                            <div class="radio-content">
+                                <i class="fas fa-venus"></i>
+                                <span>여성</span>
+                            </div>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="gender" value="other">
+                            <div class="radio-content">
+                                <i class="fas fa-genderless"></i>
+                                <span>기타</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="form-title"><i class="fas fa-birthday-cake"></i> 나이</h3>
+                    <div class="radio-group">
+                        <label class="radio-card">
+                            <input type="radio" name="age" value="10s">
+                            <div class="radio-content">
+                                <span>10대</span>
+                            </div>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="age" value="20s">
+                            <div class="radio-content">
+                                <span>20대</span>
+                            </div>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="age" value="30s">
+                            <div class="radio-content">
+                                <span>30대</span>
+                            </div>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="age" value="40s">
+                            <div class="radio-content">
+                                <span>40대</span>
+                            </div>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="age" value="50s">
+                            <div class="radio-content">
+                                <span>50대 이상</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="form-title"><i class="fas fa-chart-line"></i> 요리 숙련도</h3>
+                    <div class="radio-group">
+                        <label class="radio-card">
+                            <input type="radio" name="skill" value="beginner">
+                            <div class="radio-content">
+                                <i class="fas fa-seedling"></i>
+                                <span>초보</span>
+                                <small>처음 시작해요</small>
+                            </div>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="skill" value="intermediate">
+                            <div class="radio-content">
+                                <i class="fas fa-fire"></i>
+                                <span>중급</span>
+                                <small>어느 정도 할 수 있어요</small>
+                            </div>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="skill" value="advanced">
+                            <div class="radio-content">
+                                <i class="fas fa-crown"></i>
+                                <span>고급</span>
+                                <small>요리를 잘해요</small>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="form-title"><i class="fas fa-globe"></i> 선호 음식 스타일</h3>
+                    <div class="checkbox-group">
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="cuisine" value="korean">
+                            <div class="checkbox-content">
+                                <div class="cuisine-flag">🇰🇷</div>
+                                <span>한식</span>
+                            </div>
+                        </label>
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="cuisine" value="chinese">
+                            <div class="checkbox-content">
+                                <div class="cuisine-flag">🇨🇳</div>
+                                <span>중식</span>
+                            </div>
+                        </label>
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="cuisine" value="japanese">
+                            <div class="checkbox-content">
+                                <div class="cuisine-flag">🇯🇵</div>
+                                <span>일식</span>
+                            </div>
+                        </label>
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="cuisine" value="western">
+                            <div class="checkbox-content">
+                                <div class="cuisine-flag">🇺🇸</div>
+                                <span>양식</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-actions">
+                <button class="btn-secondary" onclick="prevPage()">
+                    <i class="fas fa-arrow-left"></i> 이전
+                </button>
+                <button class="btn-primary" onclick="generateRecommendations()">
+                    추천받기 <i class="fas fa-magic"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 6: Recommendations -->
+    <section class="page" id="page6">
+        <div class="page-container">
+            <div class="page-header">
+                <h2 class="page-title">당신을 위한 맞춤 레시피</h2>
+                <p class="page-subtitle">AI가 분석한 최적의 요리 3가지입니다</p>
+            </div>
+
+            <div class="netflix-style-container">
+                <div class="user-profile-badge">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userProfileText"></span>
+                </div>
+
+                <div class="recommendations-grid" id="recommendationsGrid">
+                    <!-- Recommendations will be dynamically added here -->
+                </div>
+
+                <div class="algorithm-info">
+                    <div class="algorithm-card">
+                        <i class="fas fa-brain"></i>
+                        <h4>알고리즘 분석 결과</h4>
+                        <div id="algorithmAnalysis"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-actions">
+                <button class="btn-secondary" onclick="goToPage(1)">
+                    <i class="fas fa-home"></i> 처음으로
+                </button>
+                <button class="btn-primary" onclick="goToPage(2)">
+                    <i class="fas fa-redo"></i> 다시 추천받기
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
